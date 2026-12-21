@@ -1,0 +1,20 @@
+{
+  "target": "xz",
+  "seed": 7,
+  "train_points": 128,
+  "test_points": 1024,
+  "power_fraction_by_degree": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+  ],
+  "test_variance": 0.06565400219404885,
+  "population_variance": 0.06666666666666667,
+  "polar_cap_fraction": {
+    "expected": 0.1,
+    "z_uniform": 0.0948,
+    "theta_uniform": 0.2776
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "start_0.0000": {
+    "w": -1.5703979908849706,
+    "test_mse": 3.152981247953459e-08
+  },
+  "start_1.5708": {
+    "w": 1.5707963267948966,
+    "test_mse": 0.26261716435172533
+  },
+  "mirrored": {
+    "random_starts": 60,
+    "stuck": 22,
+    "stuck_fraction": 0.36666666666666664,
+    "from_plus_half_pi_w": 1.5707963267948966,
+    "from_plus_half_pi_test_mse": 0.26261716435172533
+  },
+  "independent": {
+    "random_starts": 60,
+    "stuck": 20,
+    "stuck_fraction": 0.3333333333333333,
+    "from_plus_half_pi_w": 0.9545679189817077,
+    "from_plus_half_pi_test_mse": 0.286775188885913
+  },
+  "predicted_stuck_fraction": 0.3333333333333333
+}
