@@ -9,9 +9,8 @@ import numpy as np
 
 from extra_work_earth.earth.constants import FIGURES, L_MAX, TABLES
 from extra_work_earth.earth.gravity import geoid_coefficients, geoid_height
-from extra_work_earth.earth.maps import draw_map, world_grid
+from extra_work_earth.earth.globe import add_colorbar, draw_globe, globe_grid
 from extra_work_earth.earth.quantum import train_earth_circuit
-from extra_work_earth.earth.shape import latlon_to_angles
 from vqc.config import make_rng
 from vqc.reporting import save_figure, save_table
 from vqc.sphere import sample_sphere
@@ -28,31 +27,31 @@ def floor_rms(n):
 
 
 def run(job):
-    """Train one circuit and return its test error and its world map."""
+    """Train one circuit and return its test error and its globe."""
     n, seed = job
     rng = make_rng()
     train, test = sample_sphere(N_TRAIN, rng), sample_sphere(N_TEST, rng)
     scale = 30.0                                          # meters per unit, keeps the targets near one
     predict, losses = train_earth_circuit(n, LAYERS, *train, geoid_height(*train) / scale, make_rng(1000 + seed),
                                           steps=STEPS_PER_COPY * n)
-    lat, lon = world_grid(3.0)
-    world = scale * np.asarray(predict(*latlon_to_angles(lat.ravel(), lon.ravel())))
+    T, P = globe_grid()
+    world = scale * np.asarray(predict(T.ravel(), P.ravel()))
     error = scale * np.asarray(predict(*test)) - geoid_height(*test)
     return {"copies": n, "seed": seed, "train_rms_m": scale * losses[-1] ** 0.5,
-            "test_rms_m": float(np.sqrt(np.mean(error**2)))}, world.reshape(lat.shape)
+            "test_rms_m": float(np.sqrt(np.mean(error**2)))}, world.reshape(T.shape)
 
 
 def main():
-    """Train every copy count and seed, then plot errors and reconstructed maps."""
+    """Train every copy count and seed, then plot errors and reconstructed globes."""
     jobs = [(n, seed) for n in reversed(COPIES) for seed in range(SEEDS)]
     with ProcessPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(run, jobs))
     total = floor_rms(0)
-    rows, best_map = [], {}
+    rows, best_globe = [], {}
     for n in COPIES:
         group = [r for r in results if r[0]["copies"] == n]
         best = min(group, key=lambda r: r[0]["train_rms_m"])  # selected on training error only
-        best_map[n] = best[1]
+        best_globe[n] = best[1]
         rows.append({"copies": n, "floor_rms_m": floor_rms(n), "floor_explained": 1 - (floor_rms(n) / total) ** 2,
                      "test_rms_m": best[0]["test_rms_m"], "all_test_rms_m": [r[0]["test_rms_m"] for r in group]})
         print(rows[-1])
@@ -70,14 +69,15 @@ def main():
     ax.legend()
     save_figure(fig, "error_vs_copies", FIGURES)
 
-    lat, lon = world_grid(3.0)
-    truth = geoid_height(*latlon_to_angles(lat.ravel(), lon.ravel())).reshape(lat.shape)
-    fig, axes = plt.subplots(2, 2, figsize=(8.5, 4.6), layout="constrained")
-    panels = [(truth, f"EGM96 geoid, degrees 2-{L_MAX}")] + [(best_map[k], f"Trained circuit, {k} copies") for k in (2, 3, 4)]
-    for ax, (values, title) in zip(axes.flat, panels):
-        image = draw_map(ax, lat, lon, values, title, limits=(-100, 100))
-    fig.colorbar(image, ax=axes, shrink=0.8, label="geoid height (m)")
-    save_figure(fig, "quantum_geoid_maps", FIGURES)
+    T, P = globe_grid()
+    truth = geoid_height(T.ravel(), P.ravel()).reshape(T.shape)
+    panels = [(truth, "Real geoid (EGM96)")] + [(best_globe[k], f"Trained circuit, {k} copies") for k in (2, 3, 4)]
+    fig = plt.figure(figsize=(10, 2.7), layout="constrained")
+    axes = [fig.add_subplot(1, 4, k + 1, projection="3d") for k in range(4)]
+    for ax, (values, title) in zip(axes, panels):
+        draw_globe(ax, values, title, (-100, 100))
+    add_colorbar(fig, axes, (-100, 100), "geoid height (m)")
+    save_figure(fig, "quantum_geoid_globes", FIGURES)
 
 
 if __name__ == "__main__":

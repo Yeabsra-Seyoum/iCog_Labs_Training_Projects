@@ -2,12 +2,12 @@
 
 Run from the project root:  python -m extra_work_earth.experiments.run_all
 """
-from extra_work_earth.experiments import gravity_everywhere, quantum_earth, shape_layers
+from extra_work_earth.experiments import earth_globes, gravity_everywhere, quantum_earth, shape_layers
 
 
 def main():
-    """Execute the three layers in order."""
-    for stage in (shape_layers, gravity_everywhere, quantum_earth):
+    """Execute the stages in order."""
+    for stage in (shape_layers, earth_globes, gravity_everywhere, quantum_earth):
         print(f"\n=== {stage.__name__} ===")
         stage.main()
 
