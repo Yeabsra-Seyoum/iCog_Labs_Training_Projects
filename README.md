@@ -1,4 +1,4 @@
-# Icog-Labsa Training Projects
+# Icog-Labs Training Projects
 
 This repository contains the projects completed during Icog-Labsa training.
 
