@@ -1,6 +1,4 @@
 jupyter==1.1.1
-latex2mathml==3.81.1
 matplotlib==3.11.2
 numpy==2.5.5
 pennylane==0.45.1
-pytest==9.2.0

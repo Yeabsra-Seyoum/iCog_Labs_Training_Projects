@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-.pytest_cache/
 
 # Trainer's slides and plan, kept locally only
 resources/training_material/

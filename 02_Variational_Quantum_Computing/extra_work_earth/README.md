@@ -19,14 +19,12 @@ Red means gravity is stronger than on a perfect ellipsoid, violet means weaker, 
 earth/          constants, shape, gravity, quantum circuit, 3-D globe
 data/           EGM96 gravity coefficients and coastlines (see SOURCES.md)
 experiments/    shape_layers, earth_globes, gravity_everywhere, quantum_earth
-tests/          checks against published WGS84 values
 results/        figures and tables
-report/         build_report.py and Earth_Report.pdf
+report/         Earth_Report.pdf
 ```
 
 Run from the main project folder (`02_Variational_Quantum_Computing`):
 
 ```bash
 python -m extra_work_earth.experiments.run_all
-python -m extra_work_earth.report.build_report
 ```

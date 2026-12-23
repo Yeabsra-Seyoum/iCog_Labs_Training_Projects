@@ -15,7 +15,7 @@ N_STARTS = 20
 
 
 def exact_mse(name, w):
-    """Closed-form population error against xz, derived in the report."""
+    """Closed-form population error against xz."""
     c, s = np.cos(w), np.sin(w)
     if name == "A":
         return (1 + s**2) / 6 + 1 / 15 - np.pi / 16 * c

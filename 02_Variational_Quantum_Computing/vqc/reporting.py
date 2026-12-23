@@ -18,14 +18,9 @@ plt.rcParams.update({
 
 
 def save_table(name, data, folder=TABLES):
-    """Write results as JSON so the report reads the numbers instead of copying them."""
+    """Save experiment results as JSON."""
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n")
-
-
-def load_table(name, folder=TABLES):
-    """Read a saved result table."""
-    return json.loads((folder / f"{name}.json").read_text())
 
 
 def save_figure(fig, name, folder=FIGURES):
