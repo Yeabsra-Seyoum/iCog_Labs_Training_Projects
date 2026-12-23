@@ -117,7 +117,7 @@
       "population_minimum": 0.0
     },
     "C-local": {
-      "label": "C-local: two copies, Z on wire 1 only",
+      "label": "C-local: two copies, Z on wire 0 only",
       "w_from_zero": -0.01030405672044532,
       "test_mse_from_zero": 0.41580061732067375,
       "median": 0.4107919350983805,

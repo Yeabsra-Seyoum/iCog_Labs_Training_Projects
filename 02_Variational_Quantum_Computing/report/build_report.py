@@ -17,7 +17,7 @@ def main():
     names = {"A": ("Separate angles", "joint $Z \\otimes Z$", "$\\cos(\\theta+w)\\cos\\varphi$", "$7/30-\\pi/16 \\approx 0.037$"),
              "B": ("One Bloch copy", "$Z$", "$z\\cos w - x\\sin w$", "$2/5$ for every $w$"),
              "C": ("Two Bloch copies", "joint $Z \\otimes Z$", "$z(z\\cos w - x\\sin w)$", "$0$ at $w=-\\pi/2$"),
-             "C-local": ("Two Bloch copies", "$Z$ on qubit 1 only", "$z\\cos w - x\\sin w$", "$2/5$ for every $w$")}
+             "C-local": ("Two Bloch copies", "$Z$ on wire 0 only", "$z\\cos w - x\\sin w$", "$2/5$ for every $w$")}
     show = lambda v: scientific(v) if v < 1e-3 else f"{v:.3f}"
     rows = "".join(f"<tr><td><b>{k}</b></td><td>{e}</td><td>{r}</td><td>{f}</td><td>{b}</td><td>{show(m[k]['test_mse_from_zero'])}</td>"
                    f"<td>{show(m[k]['best'])} / {show(m[k]['worst'])}</td><td>{cls[k]['accuracy']:.1%}</td></tr>"
@@ -57,10 +57,10 @@ $$L(w)=\frac{{\cos^2 w}}{{5}}+\frac{{(1+\sin w)^2}}{{15}},\qquad L'(w)=\frac{{2}
 $5\pi/6$, so starts in that interval, <b>one third of the circle</b>, should fall into the trap.</p>
 
 <h2>3. Experiments</h2>
-<p><b>Setup.</b> PennyLane state-vector simulator, seed 7. Directions are drawn with $z$ uniform in $[-1,1]$, because uniform $\theta$ crowds the poles. Training uses 64 directions
-plus their mirror images across $x=0$ (128 points), and testing uses 1,024 new directions. All models share the data, full-batch gradient descent, learning rate 1 and 20
-updates. This reproduces the two test errors given in the workshop notes.</p>
-<p class="caption">Table 1. Results on $xz$. Always predicting 0 has test MSE {enc['zero_predictor_mse']:.3f}. The last column is the classification extension (is $xz>0$?), trained with binary cross-entropy.</p>
+<p><b>Setup.</b> PennyLane state-vector simulator, data seed 7. Sampling $z$ uniformly in $[-1,1]$ avoids crowding the poles.
+The main comparison uses 64 directions plus their reflections across $x=0$, 1,024 held-out directions and 20 full-batch gradient updates at learning rate 1.
+The random-start failure study and depth sweep use 100 updates. The depth sweep uses 128 independent training directions.</p>
+<p class="caption">Table 1. Results on $xz$. Always predicting 0 has test MSE {enc['zero_predictor_mse']:.3f}. The last column is the classification extension (is $xz>0$?), trained with binary cross-entropy for 50 updates per start. We select the lowest training loss across five starts.</p>
 <table><tr><th></th><th>Encoding</th><th>Readout</th><th>Score</th><th>Lowest exact error</th><th>Test MSE from w = 0</th><th>Best / worst of 20 random starts</th><th>Sign accuracy</th></tr>{rows}</table>
 {figure(FIGURES / "encoding_comparison.png", "Figure 2. Left: only model C keeps improving. Right: the exact error of each circuit at every angle; B and C-local are flat at 0.4.", "88%")}
 <p><b>Encoding.</b> C learns the target and B stays at its proven limit. Measuring only one qubit of C gives the same scores as B, so <b>a second copy helps only if the measurement uses
@@ -81,7 +81,7 @@ median drops to {scientific(med('xz','two copies, ZZ',2))}, and the same design 
 <p><b>Finite shots.</b> A real device averages a limited number of trials. At the exact solution, the expected error is $\frac{{14}}{{15}}/\mathrm{{shots}}$. Measured: {shot_rows}.</p>
 
 <h2>4. The same idea on a circle: Fourier spectrum</h2>
-<p>For a periodic input $u$, one gate $R_Y(u)$ has eigenvalues $\pm\frac{{1}}{{2}}$, and frequencies are differences of eigenvalues. One encoding therefore gives $\{{0,1\}}$, and $n$ parallel encodings give</p>
+<p>The generator $Y/2$ of $R_Y(u)=e^{{-iuY/2}}$ has eigenvalues $\pm\frac{{1}}{{2}}$. Their differences give the allowed frequencies $0,\pm1$ for one encoding. With $n$ parallel encodings,</p>
 $$f(u)=\sum_{{k=-n}}^{{n}}c_k(w)\,e^{{iku}},\qquad \mathrm{{for\ example}}\quad \cos^2u=\frac{{1+\cos 2u}}{{2}}\ \ (n=2).$$
 <p>The encoding fixes <i>which</i> frequencies exist; the ansatz and the measurement set their coefficients $c_k$. Simulated spectra agree: two encodings reach frequency 2 with a joint readout,
 or with a CNOT followed by a one-qubit readout, but not when one qubit is read directly. Fitting a target with frequencies 0 to 3 leaves an error of {four['fit_mse']['1']:.4f} with one encoding,

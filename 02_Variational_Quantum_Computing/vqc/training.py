@@ -22,8 +22,9 @@ def bce(score, y, eps=1e-6):
 
 def bce_slope(score, y, eps=1e-6):
     """Derivative of the binary cross-entropy with respect to each score."""
-    p = np.clip((1 + score) / 2, eps, 1 - eps)
-    return (p - y) / (2 * p * (1 - p))
+    raw = (1 + score) / 2
+    p = np.clip(raw, eps, 1 - eps)
+    return np.where((raw > eps) & (raw < 1 - eps), (p - y) / (2 * p * (1 - p)), 0.0)
 
 
 def predict_and_shift(model, theta, phi, w):

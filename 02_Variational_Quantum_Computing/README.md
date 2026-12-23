@@ -14,7 +14,7 @@ the degree-two spherical harmonic `f = xz` and explains which ones can learn it,
 | A | `θ` and `φ` on separate qubits | Z⊗Z | 0.035 |
 | B | one Bloch copy | Z | 0.416 (cannot learn it, proved) |
 | **C** | **two Bloch copies** | **Z⊗Z** | **3.2e-8** |
-| C-local | two Bloch copies | Z on qubit 1 only | 0.416 |
+| C-local | two Bloch copies | Z on wire 0 only | 0.416 |
 
 - `n` copies reach harmonics up to degree `n`, and no higher.
 - About one third of random starts trap model C at the wrong answer, even though it can represent the target.
@@ -45,6 +45,8 @@ VQC_Sphere.ipynb     short guided tour of the project
 | `classification` | Can the circuits predict the sign of `xz`? |
 
 ## Run it
+
+Requires Python 3.12 or newer.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate

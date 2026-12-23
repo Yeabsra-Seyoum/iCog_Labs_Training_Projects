@@ -77,7 +77,7 @@ LABELS = {
     "A": "A: separate angles, ZZ",
     "B": "B: one Bloch copy, Z",
     "C": "C: two Bloch copies, ZZ",
-    "C-local": "C-local: two copies, Z on wire 1 only",
+    "C-local": "C-local: two copies, Z on wire 0 only",
 }
 
 
