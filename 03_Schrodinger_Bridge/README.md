@@ -41,20 +41,6 @@ python -m experiments.report
 jupyter nbconvert --execute --to notebook --inplace Schrodinger_Bridge.ipynb
 ```
 
-## Results
-
-| Case | Rounds | Requested at D | Sweeps | Maximum error | A → D mass | Outcome |
-|---|---:|---:|---:|---:|---:|---|
-| baseline | 3 | 60% | 6 | 3.315e-7 | 23.12% | converged |
-| balanced | 3 | 50% | 6 | 3.010e-7 | 17.81% | converged |
-| longer | 4 | 60% | 5 | 1.198e-7 | 25.25% | converged |
-| short | 2 | 60% | 0 | — | — | infeasible |
-| one_sweep | 3 | 60% | 1 | 0.10595 | — | iteration_cap |
-| boundary_20 | 2 | 50% | 20 | 0.01242 | — | iteration_cap |
-| boundary_200 | 2 | 50% | 200 | 0.001249 | — | iteration_cap |
-
-The A → D column gives the fraction of **all paths** that start at A and finish at D. The solver checks both endpoints after every complete row and column sweep. A two-round walk can send at most half its mass to D. Reaching that bound requires the B → C endpoint mass to vanish, which explains the slow convergence for the balanced two-round target.
-
 ## Project map
 
 | Path | Purpose |
