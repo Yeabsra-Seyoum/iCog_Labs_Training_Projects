@@ -1,0 +1,80 @@
+{
+  "kernel": [
+    [
+      0.75,
+      0.25,
+      0.0,
+      0.0
+    ],
+    [
+      0.25,
+      0.5,
+      0.25,
+      0.0
+    ],
+    [
+      0.0,
+      0.25,
+      0.5,
+      0.25
+    ],
+    [
+      0.0,
+      0.0,
+      0.25,
+      0.75
+    ]
+  ],
+  "start": [
+    0.5,
+    0.5,
+    0.0,
+    0.0
+  ],
+  "target": [
+    0.0,
+    0.0,
+    0.4,
+    0.6
+  ],
+  "tolerance": 1e-06,
+  "prediction": "Only B can reach D, so demand exceeds supply.",
+  "history": [],
+  "reference": [
+    [
+      0.3125,
+      0.15625,
+      0.03125,
+      0.0
+    ],
+    [
+      0.15625,
+      0.1875,
+      0.125,
+      0.03125
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "case": "short",
+  "steps": 2,
+  "demand_D": 0.6,
+  "cap": 200,
+  "status": "infeasible",
+  "sweeps": 0,
+  "start_error": null,
+  "end_error": null,
+  "A_to_D": null,
+  "C_round2": null,
+  "reason": "state 3 needs 0.6, at most 0.5 reachable"
+}
