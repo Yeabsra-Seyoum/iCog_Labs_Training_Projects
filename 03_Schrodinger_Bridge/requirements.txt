@@ -4,3 +4,4 @@ nbclient==0.11.0
 ipykernel==7.4.0
 nbformat==5.11.1
 jupyterlab==4.7.0
+typst==0.13.7

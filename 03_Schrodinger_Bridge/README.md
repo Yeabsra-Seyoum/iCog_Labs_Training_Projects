@@ -49,7 +49,7 @@ jupyter nbconvert --execute --to notebook --inplace Schrodinger_Bridge.ipynb
 | [bridge/paths.py](bridge/paths.py) | Conditional sampling, exact time marginals and Brownian demo |
 | [experiments/run_all.py](experiments/run_all.py) | Configurations, predictions, seeded sampling and evidence export |
 | [experiments/plots.py](experiments/plots.py) | Exact probability flow, convergence, comparisons and Brownian paths |
-| [experiments/report.py](experiments/report.py) | PDF generator for the fixed workbook experiments |
+| [experiments/report.py](experiments/report.py) | Builds the PDF from [the Typst source](experiments/report.typ) and experiment records |
 | [tests/test_bridge.py](tests/test_bridge.py) | 12 automated tests, all passing in the recorded run |
 | [evidence/](evidence/) | JSON per case, compressed sample arrays for converged cases, CSV, plots and test log |
 
