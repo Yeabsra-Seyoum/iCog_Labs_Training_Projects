@@ -6,6 +6,11 @@ The reference walk sends **6.25%** of the mass to D after three rounds. The fitt
 
 ![Reference and fitted flows between states A through D over three rounds](evidence/flow.png)
 
+## Video resources
+
+- Introduction to Markov chains — [Video 1](https://www.youtube.com/watch?v=rHdX3ANxofs) · [Video 2](https://www.youtube.com/watch?v=1GKtfgwf3ig)
+- [KL divergence](https://www.youtube.com/watch?v=q0AkK8aYbLY&t=117s) (starts at 1:57)
+
 ## Run locally
 
 Run from this directory. The checked environment used Python 3.14.4 on Linux. The notebook contains saved outputs, so it can also be read without executing it.
